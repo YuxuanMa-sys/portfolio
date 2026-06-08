@@ -1,0 +1,3 @@
+# Put project videos and GIFs here (mp4 recommended over gif — smaller, smoother).
+# Reference them in index.html like:
+# <video src="assets/video/your-file.mp4" autoplay muted loop playsinline></video>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision-Based Robotic Bridge Construction — Yuxuan Ma</title>
+  <meta name="description" content="A 6-DOF arm builds a leaning-tower bridge with ROS, inverse kinematics and vision (UIUC) — marker-geometry orientation, Joint-6 wraparound handling, homography calibration, and Tower-of-Lire overhang math." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="../index.html" class="brand">YM<span class="dot">.</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="../index.html#about"><span class="idx">01.</span>About</a>
+        <a href="../index.html#skills"><span class="idx">02.</span>Skills</a>
+        <a href="../index.html#projects"><span class="idx">03.</span>Projects</a>
+        <a href="../index.html#experience"><span class="idx">04.</span>Experience</a>
+        <a href="../index.html#contact"><span class="idx">05.</span>Contact</a>
+        <a href="../assets/Yuxuan-Ma-CV.pdf" class="btn btn-ghost nav-cta" target="_blank" rel="noopener">Resume ↗</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <div class="container detail-wrap">
+      <a class="breadcrumb" href="../index.html#projects">← All projects</a>
+
+      <div class="detail-hero">
+        <span class="section-eyebrow">Robotics · Perception</span>
+        <h1>Vision-Based Robotic Bridge Construction</h1>
+        <div class="proj-role">Autonomous pick-and-place that builds a self-supporting bridge</div>
+        <p class="detail-lead">
+          The capstone of a robotics lab series: a 6-DOF arm that sees colored
+          blocks, reasons about their orientation, and stacks them into two leaning
+          towers that meet in the middle to form a bridge — a structure that only
+          stands if every placement is right.
+        </p>
+
+        <div class="detail-meta">
+          <div class="m"><div class="k">Role</div><div class="v">Robotics — team of 2</div></div>
+          <div class="m"><div class="k">Course</div><div class="v">ECE 470, UIUC</div></div>
+          <div class="m"><div class="k">Timeframe</div><div class="v">Spring 2023</div></div>
+          <div class="m"><div class="k">Stack</div><div class="v">ROS · C++ / Python</div></div>
+        </div>
+
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="https://drive.google.com/file/d/188hFCodXZvQx2muQNjZaleoMRTzdldZc/view" target="_blank" rel="noopener">Watch the demo ↗</a>
+          <a class="btn btn-ghost" href="../assets/docs/Final_Report.pdf" target="_blank" rel="noopener">Read the report (PDF) ↗</a>
+        </div>
+      </div>
+
+      <figure class="detail-cover">
+        <img src="../assets/img/ros-architecture.jpg" alt="ROS system architecture for the bridge build" />
+        <figcaption>// ROS pipeline: vision → kinematics → motion planning → placement.</figcaption>
+      </figure>
+
+      <div class="detail-layout">
+        <article class="detail-article">
+          <h2><span class="n">01</span> Overview</h2>
+          <p>
+            Each "stick" is three cube blocks — a purple center flanked by yellow
+            (left) and green (right). The system detects the markers, computes each
+            stick's orientation, rotates and places it via inverse kinematics, and
+            repeats until two five-level leaning towers connect at the top into a
+            <strong>six-level bridge</strong>. The pipeline reuses ROS nodes, forward
+            and inverse kinematics, and a marker-detection module built up across the
+            lab series.
+          </p>
+
+          <h2><span class="n">02</span> Orientation from marker geometry</h2>
+          <p>
+            Rather than trust a single marker, I compute the stick's yaw with a
+            three-step fallback for robustness against missed detections:
+          </p>
+          <ul class="dash">
+            <li>Take <strong>arcsin</strong> of the purple→yellow vector when they sit within the expected 20–28&nbsp;mm spacing;</li>
+            <li>fall back to the purple→green vector if yellow is missing;</li>
+            <li>fall back to green→yellow (44–52&nbsp;mm) if the center is occluded — otherwise assume 0°.</li>
+          </ul>
+
+          <h2><span class="n">03</span> Rotation without hitting joint limits</h2>
+          <p>
+            Joint 6 only spans −170° to 170°, so a naïve rotation can run into a hard
+            limit and fault. I map the required turn to its shortest equivalent with
+            <code>minAngle = (target − start + 180) mod 360 − 180</code>, then split it
+            — picking the block at <code>−minAngle/2</code> and placing it at
+            <code>+minAngle/2</code> (plus a 45° workspace offset) — so the wrist never
+            leaves its safe range. To protect the growing tower, motions approach
+            top-down via waypoints 5&nbsp;cm above the target, and the penultimate
+            block slides in diagonally so it doesn't knock the structure over.
+          </p>
+
+          <h2><span class="n">04</span> Making it physically stand</h2>
+          <p>
+            The overhang between layers follows the classic <strong>Tower of Lire</strong>
+            (book-stacking) series. The theoretical offsets leave almost no error
+            margin, so I hand-tuned a compromise set — slightly more overhang at the
+            very top to seat the connecting block, slightly less below for stability —
+            and built the target array top-down from a 150&nbsp;mm peak before
+            reversing it to stack bottom-up.
+          </p>
+
+          <h2><span class="n">05</span> Results &amp; limits</h2>
+          <div class="metrics">
+            <div class="metric"><div class="num">232 mm</div><div class="lbl">Bridge span achieved</div></div>
+            <div class="metric"><div class="num">6</div><div class="lbl">Levels, 11 blocks</div></div>
+            <div class="metric"><div class="num">±170°</div><div class="lbl">Joint-6 range managed</div></div>
+          </div>
+          <p>
+            Against a theoretical span of ~246&nbsp;mm the bridge reached 232&nbsp;mm.
+            The main error sources were camera calibration — a homography that assumes
+            a fixed table height and ignores radial distortion — and a limited
+            workspace that occasionally made the farthest block unreachable. I scoped
+            the fixes too: a <strong>RANSAC</strong> slope estimate to reject marker
+            outliers, and an "observation zone" to re-measure orientation before
+            final placement.
+          </p>
+        </article>
+
+        <aside class="detail-side">
+          <div class="panel skills">
+            <h3>// Skills demonstrated</h3>
+            <div class="skill-tags">
+              <span class="tag">ROS</span>
+              <span class="tag">Inverse kinematics</span>
+              <span class="tag">Forward kinematics</span>
+              <span class="tag">Marker / vision detection</span>
+              <span class="tag">Camera calibration</span>
+              <span class="tag">Homography</span>
+              <span class="tag">Waypoint planning</span>
+              <span class="tag">Collision avoidance</span>
+              <span class="tag">Geometric reasoning</span>
+              <span class="tag">C++ / Python</span>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>// Tools</h3>
+            <ul class="stack-list">
+              <li>ROS</li>
+              <li>OpenCV (markers)</li>
+              <li>6-DOF robot arm</li>
+              <li>C++ &amp; Python</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>// Links</h3>
+            <div class="links-list">
+              <a href="https://drive.google.com/file/d/188hFCodXZvQx2muQNjZaleoMRTzdldZc/view" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Video demo</a>
+              <a href="../assets/docs/Final_Report.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Full report (PDF)</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="detail-nav">
+        <a class="prv" href="robotic-arm-control.html">← Multi-Step Robotic Arm Control</a>
+        <a class="nxt" href="keystation.html">Habit-Forming KeyStation →</a>
+      </nav>
+    </div>
+
+    <footer class="footer">
+      <div class="container">Designed &amp; built by Yuxuan Ma · <a href="../index.html#projects">Back to projects ↑</a></div>
+    </footer>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Yuxuan Ma — Robotics Engineer | AGV, SLAM & Industrial Automation</title>
+  <meta name="description" content="Robotics engineer building industrial AGV/AMR autonomy: 3D LiDAR SLAM, multi-sensor calibration, YOLO perception, and PLC / functional-safety integration. M.S. CS, B.S. EE @ UIUC." />
+  <meta name="author" content="Yuxuan Ma" />
+  <meta name="theme-color" content="#0a0e14" />
+
+  <!-- Open Graph / Twitter (link previews) -->
+  <meta property="og:title" content="Yuxuan Ma — Robotics Engineer | AGV, SLAM & Industrial Automation" />
+  <meta property="og:description" content="Industrial AGV/AMR autonomy — SLAM, perception, PLC & functional-safety integration." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yuxuanma.dev/" />
+  <meta property="og:image" content="https://yuxuanma.dev/assets/img/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://yuxuanma.dev/assets/img/og-cover.jpg" />
+  <link rel="canonical" href="https://yuxuanma.dev/" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+
+  <!-- Fonts (loaded online; system fallbacks defined in CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#" class="brand">YM<span class="dot">.</span></a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#about"><span class="idx">01.</span>About</a>
+        <a href="#skills"><span class="idx">02.</span>Skills</a>
+        <a href="#projects"><span class="idx">03.</span>Projects</a>
+        <a href="#experience"><span class="idx">04.</span>Experience</a>
+        <a href="#contact"><span class="idx">05.</span>Contact</a>
+        <!-- TODO: put your real CV file in assets/ and update href -->
+        <a href="assets/Yuxuan-Ma-CV.pdf" class="btn btn-ghost nav-cta" target="_blank" rel="noopener">Resume ↗</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero container" id="top">
+      <div class="hero-inner">
+        <span class="hero-status">
+          <span class="pulse"></span>
+          Robotics Engineer @ VisionNav Robotics
+        </span>
+
+        <h1>Hi, I'm <span class="grad">Yuxuan Ma</span>.<br />I build machines that move.</h1>
+
+        <div class="hero-role">
+          <span><b>Robotics</b> Engineer</span>
+          <span>/</span>
+          <span><b>Autonomous Mobile Robots</b></span>
+          <span>/</span>
+          <span><b>Industrial Automation</b></span>
+        </div>
+
+        <p class="lead">
+          I work on the autonomy stack behind industrial AGVs and AMRs — 3D LiDAR
+          SLAM, multi-sensor calibration, and YOLO-based perception — plus the PLC
+          and functional-safety integration that lets robots and people share a
+          factory floor.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects →</a>
+          <a href="assets/Yuxuan-Ma-CV.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download Resume</a>
+        </div>
+
+        <div class="hero-socials">
+          <!-- TODO: real links -->
+          <a href="https://github.com/YuxuanMa-sys" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.9 18.6.5 12 .5z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/yuxuan-ma-23b7671a5/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.3a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.7c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.2V19h-3v-9h2.9v1.2h.04a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.7 2 3.7 4.7z"/></svg>
+          </a>
+          <a href="mailto:mayuxuan135@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat"><div class="num">ROS 2</div><div class="label">Core robotics stack</div></div>
+          <div class="stat"><div class="num">AGV · AMR</div><div class="label">Industrial autonomy</div></div>
+          <div class="stat"><div class="num">UIUC</div><div class="label">M.S. CS · B.S. EE</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section container" id="about">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">01 / About</span>
+        <h2 class="section-title">Engineer at the seam of hardware &amp; software</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a robotics engineer working on industrial autonomous vehicles —
+            the <strong>AGVs and AMRs</strong> that move material through factories
+            and warehouses. At <strong>VisionNav Robotics</strong> I work across the
+            full autonomy stack: 3D LiDAR SLAM, multi-sensor calibration, perception,
+            and the PLC and functional-safety integration that lets robots and people
+            share the same floor.
+          </p>
+          <p>
+            My foundation is deliberately broad — an <strong>M.S. in Computer
+            Science</strong> and a <strong>B.S. in Electrical Engineering</strong>,
+            both from UIUC. That mix is the point: I'm as comfortable training and
+            deploying a YOLO detection model (ONNX&nbsp;→&nbsp;TensorRT) as I am
+            wiring Modbus&nbsp;TCP between an Allen-Bradley PLC and an AGV, or running
+            FMEA on a heavy-load handling case.
+          </p>
+          <p>
+            Before robotics I shipped production software — full-stack web apps,
+            React / React&nbsp;Native front-ends, and real-time data pipelines —
+            which is why I think about robots as <strong>systems</strong>: perception,
+            control, automation, and the upper-level scheduling and MES integration
+            that ties them together. I'm drawn to problems where the success metric
+            is physical: a robot that docks to the millimeter, a line that runs a
+            full shift without intervention.
+          </p>
+        </div>
+
+        <aside class="about-card reveal">
+          <h3>// Quick facts</h3>
+          <ul>
+            <li><span class="k">Role</span><span class="v">Robotics Engineer</span></li>
+            <li><span class="k">Focus</span><span class="v">AGV/AMR · SLAM · Perception · Automation</span></li>
+            <li><span class="k">Based in</span><span class="v">Lawrenceville, GA, USA</span></li>
+            <li><span class="k">Education</span><span class="v">M.S. CS · B.S. EE — UIUC</span></li>
+            <li><span class="k">Goes by</span><span class="v">Vincent</span></li>
+            <li><span class="k">Languages</span><span class="v">English · Mandarin</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="section container" id="skills">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">02 / Skills</span>
+        <h2 class="section-title">Technical toolkit</h2>
+        <p class="section-sub">A working snapshot — grouped by where it sits in a robotics stack. Edit freely.</p>
+      </div>
+
+      <div class="skills-grid">
+        <!-- Robotics & Control -->
+        <div class="skill-card reveal">
+          <h3>
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4M9 2h6M8 14h.01M16 14h.01"/></svg></span>
+            Robotics &amp; Autonomy
+          </h3>
+          <div class="skill-tags">
+            <span class="tag">ROS 2</span>
+            <span class="tag">3D LiDAR SLAM</span>
+            <span class="tag">Mapping &amp; localization</span>
+            <span class="tag">Multi-sensor calibration</span>
+            <span class="tag">Multi-LiDAR alignment</span>
+            <span class="tag">Precision docking</span>
+            <span class="tag">AGV / AMR integration</span>
+            <span class="tag">Control theory (PID/LQR/MPC)</span>
+            <span class="tag">State estimation (EKF)</span>
+          </div>
+        </div>
+
+        <!-- Software -->
+        <div class="skill-card reveal">
+          <h3>
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            Programming &amp; Tools
+          </h3>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">C++</span>
+            <span class="tag">MATLAB / Simulink</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Git</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">REST / WebSocket</span>
+          </div>
+        </div>
+
+        <!-- Perception -->
+        <div class="skill-card reveal">
+          <h3>
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg></span>
+            Perception &amp; ML
+          </h3>
+          <div class="skill-tags">
+            <span class="tag">YOLO / object detection</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Data annotation &amp; training</span>
+            <span class="tag">ONNX → TensorRT</span>
+            <span class="tag">Computer vision</span>
+            <span class="tag">Sensor fusion</span>
+          </div>
+        </div>
+
+        <!-- Industrial Automation -->
+        <div class="skill-card reveal">
+          <h3>
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V8l5 3V8l5 3V8l5 3v9"/><path d="M9 20v-4M14 20v-4"/></svg></span>
+            Industrial Automation &amp; Safety
+          </h3>
+          <div class="skill-tags">
+            <span class="tag">Allen-Bradley PLC (Micro820)</span>
+            <span class="tag">Modbus TCP / Ethernet</span>
+            <span class="tag">I/O &amp; signal handshaking</span>
+            <span class="tag">SICK safety scanners</span>
+            <span class="tag">Functional safety</span>
+            <span class="tag">FMEA</span>
+            <span class="tag">MES / RCS integration</span>
+          </div>
+        </div>
+
+        <!-- Embedded & Digital Design -->
+        <div class="skill-card reveal">
+          <h3>
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM2 9h2M2 15h2M20 9h2M20 15h2M9 2v2M15 2v2M9 20v2M15 20v2"/></svg></span>
+            Embedded &amp; Digital Design
+          </h3>
+          <div class="skill-tags">
+            <span class="tag">Verilog / SystemVerilog</span>
+            <span class="tag">FPGA (Vivado)</span>
+            <span class="tag">RTL / digital logic</span>
+            <span class="tag">PCB design</span>
+            <span class="tag">MCU / DSP firmware</span>
+            <span class="tag">C / C++</span>
+          </div>
+        </div>
+
+        <!-- Hardware -->
+        <div class="skill-card reveal">
+          <h3>
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM2 9h2M2 15h2M20 9h2M20 15h2M9 2v2M15 2v2M9 20v2M15 20v2"/></svg></span>
+            Full-Stack Software
+          </h3>
+          <div class="skill-tags">
+            <span class="tag">React / React Native</span>
+            <span class="tag">Angular</span>
+            <span class="tag">Redux</span>
+            <span class="tag">Bootstrap</span>
+            <span class="tag">Node / REST APIs</span>
+          </div>
+        </div>
+
+        <!-- CAD / Design -->
+        <div class="skill-card reveal">
+          <h3>
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+            Data &amp; Cloud
+          </h3>
+          <div class="skill-tags">
+            <span class="tag">ETL pipelines</span>
+            <span class="tag">pandas / NumPy</span>
+            <span class="tag">Web scraping (Scrapy)</span>
+            <span class="tag">AWS Solutions Architect</span>
+            <span class="tag">AWS ML Specialty</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="section container" id="projects">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">03 / Projects</span>
+        <h2 class="section-title">Selected work</h2>
+        <p class="section-sub">A video or GIF of the system running goes a long way — drop yours into each card's media slot.</p>
+      </div>
+
+      <div class="proj-filters reveal" id="projFilters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="robotics">Robotics</button>
+        <button class="filter-btn" data-filter="controls">Controls</button>
+        <button class="filter-btn" data-filter="embedded">Embedded / FPGA</button>
+        <button class="filter-btn" data-filter="perception">Perception</button>
+        <button class="filter-btn" data-filter="software">Software</button>
+      </div>
+
+      <div class="proj-grid" id="projGrid">
+
+        <!-- ============ PROFESSIONAL (flagship) ============ -->
+
+        <!-- 0. VisionNav Robotics -->
+        <article class="proj-card reveal" data-cat="robotics perception automation" data-href="projects/visionnav.html">
+          <div class="proj-media">
+            <span class="proj-badge">CURRENT ROLE</span>
+            <img src="assets/img/visionnav.jpg" alt="VisionNav industrial AGV" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <h3><a href="projects/visionnav.html">Industrial AGV Autonomy @ VisionNav</a></h3>
+            <div class="proj-role">Robotics Engineer · ROS 2 · AGV / AMR</div>
+            <p>My professional work bringing autonomous forklifts onto the factory floor — 3D LiDAR SLAM deployment, multi-LiDAR calibration, a YOLO vision pipeline, PLC integration, and functional-safety validation. A growing collection of what I've shipped here.</p>
+            <div class="proj-tags">
+              <span class="tag">ROS 2</span><span class="tag">3D LiDAR SLAM</span><span class="tag">YOLO / TensorRT</span><span class="tag">Allen-Bradley PLC</span><span class="tag">Functional safety</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-case" href="projects/visionnav.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Explore the work</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============ HARDWARE PROJECTS (priority) ============ -->
+
+        <!-- 1. Reaction Wheel Pendulum -->
+        <article class="proj-card reveal" data-cat="controls robotics" data-href="projects/reaction-wheel-pendulum.html">
+          <div class="proj-media">
+            <img src="assets/img/reaction-wheel-pendulum.jpg" alt="Reaction wheel pendulum hardware" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <h3><a href="projects/reaction-wheel-pendulum.html">Reaction Wheel Pendulum</a></h3>
+            <div class="proj-role">Controls · ECE 486 · Team of 3</div>
+            <p>Four controllers designed in MATLAB/Simulink to balance an inverted reaction-wheel pendulum — from two- and three-state full-state feedback to a decoupled observer and an energy-based swing-up. The three-state design tolerated ~10% larger pulses and 50% larger disturbances than the rest.</p>
+            <div class="proj-tags">
+              <span class="tag">MATLAB / Simulink</span><span class="tag">State-space control</span><span class="tag">Pole placement</span><span class="tag">Observer design</span><span class="tag">Friction ID</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-case" href="projects/reaction-wheel-pendulum.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Case study</a>
+              <a href="assets/docs/Pendulum.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Report</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Multi-Step Robotic Arm Control (ME 446) -->
+        <article class="proj-card reveal" data-cat="robotics controls" data-href="projects/robotic-arm-control.html">
+          <div class="proj-media">
+            <img src="assets/img/robot-project-demo.jpg" alt="Robot arm performing precision tasks" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <h3><a href="projects/robotic-arm-control.html">Multi-Step Robotic Arm Control</a></h3>
+            <div class="proj-role">Robotics · Force control · ECE 489 / ME 446</div>
+            <p>A five-task manipulation routine on a robot arm — straight-line moves, 2-inch peg insertion, obstacle-avoiding zig-zags, and force-controlled egg pressing (500–1000&nbsp;g) — built from task-space PD, inverse-dynamics, and impedance control with friction compensation, running at 1&nbsp;kHz on a TMS320 DSP.</p>
+            <div class="proj-tags">
+              <span class="tag">MATLAB</span><span class="tag">TMS320F28335 DSP</span><span class="tag">Task-space PD</span><span class="tag">Impedance control</span><span class="tag">Jacobian force</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-case" href="projects/robotic-arm-control.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Case study</a>
+              <a href="https://abilkrishna23.wixsite.com/me-446-1/demo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Demo</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Vision-Based Robotic Bridge Construction (ROS) -->
+        <article class="proj-card reveal" data-cat="robotics perception" data-href="projects/bridge-construction.html">
+          <div class="proj-media">
+            <img src="assets/img/ros-architecture.jpg" alt="ROS system architecture for bridge construction" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <h3><a href="projects/bridge-construction.html">Vision-Based Robotic Bridge Construction</a></h3>
+            <div class="proj-role">Robotics · ROS · ECE 470 · Team of 2</div>
+            <p>A 6-DOF arm that locates 3-block colored sticks from marker geometry (arcsin yaw), solves inverse kinematics with Joint-6 wraparound handling, and stacks two leaning towers into a stable 232&nbsp;mm "Tower of Lire" bridge using overhang math and collision-aware waypoints.</p>
+            <div class="proj-tags">
+              <span class="tag">ROS</span><span class="tag">C++ / Python</span><span class="tag">OpenCV</span><span class="tag">Inverse kinematics</span><span class="tag">Homography calib.</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-case" href="projects/bridge-construction.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Case study</a>
+              <a href="https://drive.google.com/file/d/188hFCodXZvQx2muQNjZaleoMRTzdldZc/view" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Demo</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Habit-Forming KeyStation -->
+        <article class="proj-card reveal" data-cat="embedded" data-href="projects/keystation.html">
+          <div class="proj-media">
+            <img src="assets/img/keystation-prototype.jpg" alt="Habit-Forming KeyStation prototype" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <h3><a href="projects/keystation.html">Habit-Forming KeyStation</a></h3>
+            <div class="proj-role">Embedded · ECE 445 · Team of 3</div>
+            <p>A senior-design key dock that fuses ultra-wideband time-of-flight ranging (DWM1000) with an FSR pressure sensor and an ATtiny84A four-state machine. Includes a custom PCB, an LM1117 power chain, and an antenna-delay calibration analysis cutting ranging error from 30&nbsp;cm to ~4.5&nbsp;cm.</p>
+            <div class="proj-tags">
+              <span class="tag">ATtiny84A</span><span class="tag">DWM1000 UWB</span><span class="tag">FSR 406</span><span class="tag">Custom PCB</span><span class="tag">SPI</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-case" href="projects/keystation.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Case study</a>
+              <a href="https://github.com/YuxuanMa-sys/Habit-Forming-Key-Station" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.9 18.6.5 12 .5z"/></svg> Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Flappy Bird on FPGA -->
+        <article class="proj-card reveal" data-cat="embedded" data-href="projects/fpga-flappy-bird.html">
+          <div class="proj-media">
+            <img src="assets/img/fpga-flappy-bird.jpg" alt="Flappy Bird running on the FPGA board" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <h3><a href="projects/fpga-flappy-bird.html">Flappy Bird on FPGA</a></h3>
+            <div class="proj-role">Digital design · ECE 385 · Team of 2</div>
+            <p>Hardware Flappy Bird on the Urbana FPGA board in SystemVerilog — a MicroBlaze + AXI system with a custom VGA controller (640×480), sprite ROMs, a START/GAME/INVINCIBLE/END FSM, and pixel-accurate multi-pillar collision. 8,089 LUTs, 55.5&nbsp;MHz, 0.51&nbsp;W.</p>
+            <div class="proj-tags">
+              <span class="tag">SystemVerilog</span><span class="tag">FPGA</span><span class="tag">MicroBlaze + AXI</span><span class="tag">VGA / HDMI</span><span class="tag">Vivado</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-case" href="projects/fpga-flappy-bird.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Case study</a>
+              <a href="assets/docs/flappy_bird.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Report</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============ SOFTWARE PROJECTS ============ -->
+
+        <!-- 6. Code Reasoning & Test Generation -->
+        <article class="proj-card reveal" data-cat="software" data-href="projects/code-reasoning.html">
+          <div class="proj-media">
+            <img src="assets/img/cover-code-reasoning.jpg" alt="Code reasoning &amp; test generation" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <h3><a href="projects/code-reasoning.html">Code Reasoning &amp; Test Generation</a></h3>
+            <div class="proj-role">LLM · Prompt engineering</div>
+            <p>Improved code reasoning and automated test generation on code LLMs (DeepSeek-Coder) through tailored prompt-engineering strategies.</p>
+            <div class="proj-tags">
+              <span class="tag">LLM</span><span class="tag">Prompt engineering</span><span class="tag">Python</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-case" href="projects/code-reasoning.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Case study</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Reproducibility for Research Software -->
+        <article class="proj-card reveal" data-cat="software" data-href="projects/reproducibility.html">
+          <div class="proj-media">
+            <img src="assets/img/cover-reproducibility.jpg" alt="Reproducibility for research software" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <h3><a href="projects/reproducibility.html">Reproducibility for Research Software</a></h3>
+            <div class="proj-role">Systems · Docker</div>
+            <p>Docker-based tooling to replicate research artifacts and standardize environments, making published research software reproducible.</p>
+            <div class="proj-tags">
+              <span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Research SW</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-case" href="projects/reproducibility.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Case study</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. CryptoToolkit -->
+        <article class="proj-card reveal" data-cat="software" data-href="projects/cryptotoolkit.html">
+          <div class="proj-media">
+            <img src="assets/img/cover-cryptotoolkit.jpg" alt="CryptoToolkit — cryptographic primitives" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <h3><a href="projects/cryptotoolkit.html">CryptoToolkit</a></h3>
+            <div class="proj-role">Security · Cryptography</div>
+            <p>Implementation of core cryptographic primitives — symmetric and asymmetric encryption, digital signatures, and blockchain fundamentals.</p>
+            <div class="proj-tags">
+              <span class="tag">C++</span><span class="tag">Cryptography</span><span class="tag">Blockchain</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-case" href="projects/cryptotoolkit.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Case study</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. SteamGenie -->
+        <article class="proj-card reveal" data-cat="software" data-href="projects/steamgenie.html">
+          <div class="proj-media">
+            <img src="assets/img/cover-steamgenie.jpg" alt="SteamGenie — game recommendations" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <h3><a href="projects/steamgenie.html">SteamGenie</a></h3>
+            <div class="proj-role">Full-stack web</div>
+            <p>A React / Express web app that delivers personalized Steam game recommendations.</p>
+            <div class="proj-tags">
+              <span class="tag">React</span><span class="tag">Express</span><span class="tag">JavaScript</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-case" href="projects/steamgenie.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Case study</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. Regional Game Sales Analysis -->
+        <article class="proj-card reveal" data-cat="software" data-href="projects/game-sales-analysis.html">
+          <div class="proj-media">
+            <img src="assets/img/cover-game-sales.jpg" alt="Regional game sales analysis" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <h3><a href="projects/game-sales-analysis.html">Regional Game Sales Analysis</a></h3>
+            <div class="proj-role">Data analysis</div>
+            <p>Statistical modeling to surface regional trends in global video-game sales.</p>
+            <div class="proj-tags">
+              <span class="tag">Python</span><span class="tag">Data analysis</span><span class="tag">Statistics</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-case" href="projects/game-sales-analysis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Case study</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE + EDUCATION ===================== -->
+    <section class="section container" id="experience">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">04 / Experience</span>
+        <h2 class="section-title">Where I've worked &amp; studied</h2>
+      </div>
+
+      <div class="two-col">
+        <!-- WORK -->
+        <div class="reveal">
+          <div class="col-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Work
+          </div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-date">Dec 2025 — Present</div>
+              <h3>Robotics Engineer</h3>
+              <div class="tl-org">VisionNav Robotics · Lawrenceville, GA</div>
+              <ul class="bullets">
+                <li>Integrated AGV robotics systems in Python / Linux / ROS 2, deploying 3D LiDAR SLAM with on-site mapping, localization tuning, and multi-sensor calibration across the perception and safety stacks.</li>
+                <li>Performed multi-LiDAR calibration (safety + perception LiDAR alignment), external parameter tuning (yaw/pitch), fork-height calibration, and precision docking adjustment.</li>
+                <li>Configured SICK safety laser scanners in Safety Designer, defining protective fields and supporting functional-safety validation in mixed human–robot environments.</li>
+                <li>Built PLC–AGV communication on an Allen-Bradley Micro820 over Modbus TCP / Ethernet — I/O mapping, signal handshaking, and traffic-light control logic.</li>
+                <li>Contributed to the YOLO-based "Bright-Eye" vision pipeline (data collection, annotation, training, ONNX → TensorRT deployment) for pallet and reel detection.</li>
+                <li>Supported integration across the RCS scheduler, vision server, PLC wrapper machine, traffic lights, and customer MES for automated dispatch; ran FMEA-style analysis on heavy-load handling and human–AGV coexistence.</li>
+              </ul>
+              <div class="tl-tags"><span class="tag">ROS 2</span><span class="tag">3D LiDAR SLAM</span><span class="tag">YOLO</span><span class="tag">Allen-Bradley PLC</span><span class="tag">SICK Safety</span><span class="tag">TensorRT</span></div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-date">May 2025 — Sep 2025</div>
+              <h3>Product Development Engineer</h3>
+              <div class="tl-org">3DEX · Irvine, CA</div>
+              <ul class="bullets">
+                <li>Cut page-load latency ~40% via React Native optimizations (AsyncStorage caching, context state, FlatList tuning, parallel API loading).</li>
+                <li>Refactored 15+ critical components with React hooks + Redux — 50% less code duplication and 25% faster builds.</li>
+                <li>Built RESTful + WebSocket integrations handling 200+ concurrent connections for real-time inventory and analytics dashboards.</li>
+              </ul>
+              <div class="tl-tags"><span class="tag">React / React Native</span><span class="tag">Angular</span><span class="tag">Redux</span><span class="tag">WebSocket</span></div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-date">May 2023 — Aug 2023</div>
+              <h3>Engineer Intern</h3>
+              <div class="tl-org">Systemteq · Anshan, China</div>
+              <ul class="bullets">
+                <li>Developed "smart hotel" and "smart house" features and engineered debug tools to speed up troubleshooting.</li>
+                <li>Assembled and prototyped a speech-recognition robot and a reliable power-supply model.</li>
+              </ul>
+              <div class="tl-tags"><span class="tag">Embedded</span><span class="tag">Prototyping</span><span class="tag">IoT</span></div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-date">Jun 2022 — Aug 2022</div>
+              <h3>Software Engineer Intern</h3>
+              <div class="tl-org">Horus Intelligence Solutions · Urbana-Champaign</div>
+              <ul class="bullets">
+                <li>Built a scalable ETL pipeline processing 15K records/day, cutting insight-delivery time from ~40h to ~7h.</li>
+                <li>Wrote a Python scraping framework (BeautifulSoup, Scrapy) and a pandas/NumPy validation pipeline auto-correcting 95% of inconsistencies; >85% test coverage.</li>
+              </ul>
+              <div class="tl-tags"><span class="tag">Python</span><span class="tag">ETL</span><span class="tag">pandas</span><span class="tag">Scrapy</span></div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-date">Jun 2021 — Aug 2021</div>
+              <h3>Algorithm Engineer Intern</h3>
+              <div class="tl-org">Sohu.com · Beijing, China</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="reveal">
+          <div class="col-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg>
+            Education
+          </div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-date">Jul 2024 — Dec 2025</div>
+              <h3>M.S., Computer Science</h3>
+              <div class="tl-org">University of Illinois Urbana-Champaign</div>
+              <div class="tl-tags"><span class="tag">GPA 4.00 / 4.00</span></div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-date">Jul 2021 — May 2024</div>
+              <h3>B.S., Electrical Engineering · Minor in CS</h3>
+              <div class="tl-org">University of Illinois Urbana-Champaign</div>
+              <div class="tl-tags"><span class="tag">GPA 3.65 / 4.00</span></div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-date">Aug 2019 — May 2021</div>
+              <h3>Dual Enrollment, General Studies</h3>
+              <div class="tl-org">Fort Hays State University</div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-date">Certifications</div>
+              <h3>Cloud, ML &amp; Security</h3>
+              <div class="tl-tags">
+                <span class="tag">AWS Solutions Architect – Professional</span>
+                <span class="tag">AWS ML – Specialty</span>
+                <span class="tag">HTB Web Exploitation (CWES)</span>
+                <span class="tag">Foundations of Cybersecurity</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RELEVANT COURSEWORK -->
+      <div class="coursework reveal">
+        <div class="col-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Relevant coursework
+          <span class="cw-sub">— UIUC, mapped to the skills each course built</span>
+        </div>
+        <div class="cw-grid">
+
+          <div class="cw-card">
+            <h4>Robotics &amp; Control</h4>
+            <div class="cw-item">
+              <div><span class="code">ECE 470</span><span class="ctitle">Introduction to Robotics</span></div>
+              <div class="gain">Forward/inverse kinematics · DH convention · motion planning (config space, RRT, potential fields) · trajectory generation · ROS</div>
+            </div>
+            <div class="cw-item">
+              <div><span class="code">ECE 489 / ME 446</span><span class="ctitle">Robot Dynamics &amp; Control</span></div>
+              <div class="gain">Manipulator dynamics · task-space, force &amp; impedance control · Jacobians · underactuated systems</div>
+            </div>
+            <div class="cw-item">
+              <div><span class="code">ECE 486</span><span class="ctitle">Control Systems</span></div>
+              <div class="gain">State-space &amp; feedback control · PID · stability analysis · observers · real-time control</div>
+            </div>
+          </div>
+
+          <div class="cw-card">
+            <h4>Hardware, Embedded &amp; Digital</h4>
+            <div class="cw-item">
+              <div><span class="code">ECE 385</span><span class="ctitle">Digital Systems Laboratory</span></div>
+              <div class="gain">SystemVerilog · FPGA synthesis · SoC / MicroBlaze · hardware–software co-design</div>
+            </div>
+            <div class="cw-item">
+              <div><span class="code">ECE 445</span><span class="ctitle">Senior Design Project</span></div>
+              <div class="gain">PCB design · embedded systems · full-system integration &amp; verification</div>
+            </div>
+            <div class="cw-item">
+              <div><span class="code">ECE 330</span><span class="ctitle">Power Circuits &amp; Electromechanics</span></div>
+              <div class="gain">Electric machines · motors &amp; drives · electromechanical energy conversion</div>
+            </div>
+            <div class="cw-item">
+              <div><span class="code">ECE 310</span><span class="ctitle">Digital Signal Processing</span></div>
+              <div class="gain">Digital filters · sampling · FFT · spectral analysis</div>
+            </div>
+          </div>
+
+          <div class="cw-card">
+            <h4>AI, ML &amp; Estimation</h4>
+            <div class="cw-item">
+              <div><span class="code">ECE 448</span><span class="ctitle">Artificial Intelligence</span></div>
+              <div class="gain">Search &amp; planning · probabilistic reasoning · neural nets · reinforcement learning · CV</div>
+            </div>
+            <div class="cw-item">
+              <div><span class="code">CS 307</span><span class="ctitle">Modeling &amp; Learning in Data Science</span></div>
+              <div class="gain">Machine-learning modeling · feature engineering · data pipelines</div>
+            </div>
+            <div class="cw-item">
+              <div><span class="code">ECE 313</span><span class="ctitle">Probability with Engineering Apps</span></div>
+              <div class="gain">Probability &amp; random processes — the basis for estimation &amp; ML</div>
+            </div>
+          </div>
+
+          <div class="cw-card">
+            <h4>Computing &amp; Math Foundations</h4>
+            <div class="cw-item">
+              <div><span class="code">CS 225</span><span class="ctitle">Data Structures</span></div>
+              <div class="gain">Data structures &amp; algorithms in C++</div>
+            </div>
+            <div class="cw-item">
+              <div><span class="code">CS 241</span><span class="ctitle">System Programming</span></div>
+              <div class="gain">Systems programming · concurrency · OS concepts · C</div>
+            </div>
+            <div class="cw-item">
+              <div><span class="code">CS 357</span><span class="ctitle">Numerical Methods</span></div>
+              <div class="gain">Numerical linear algebra &amp; scientific computing</div>
+            </div>
+            <div class="cw-item">
+              <div><span class="code">MATH 257</span><span class="ctitle">Linear Algebra</span></div>
+              <div class="gain">Linear algebra — core math for robotics &amp; ML</div>
+            </div>
+            <div class="cw-item">
+              <div><span class="code">CS 438</span><span class="ctitle">Communication Networks</span></div>
+              <div class="gain">Networking &amp; protocols — relevant to industrial comms</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section container contact" id="contact">
+      <div class="reveal">
+        <span class="section-eyebrow" style="justify-content:center;">05 / Contact</span>
+        <h2 class="section-title">Let's build something that moves</h2>
+        <p class="lead">
+          I'm currently open to robotics and automation roles. If you have an
+          interesting problem — or just want to talk shop — my inbox is open.
+        </p>
+        <div class="contact-actions">
+          <!-- TODO: real email -->
+          <a href="mailto:mayuxuan135@gmail.com" class="btn btn-primary">Say hello →</a>
+          <a href="assets/Yuxuan-Ma-CV.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download Resume</a>
+        </div>
+        <div class="contact-meta">
+          <a href="mailto:mayuxuan135@gmail.com">mayuxuan135@gmail.com</a>
+          <a href="https://github.com/YuxuanMa-sys" target="_blank" rel="noopener">github.com/YuxuanMa-sys</a>
+          <a href="https://www.linkedin.com/in/yuxuan-ma-23b7671a5/" target="_blank" rel="noopener">linkedin.com/in/yuxuan-ma</a>
+          <span>Lawrenceville, GA</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      Designed &amp; built by Yuxuan Ma · <span id="year"></span> ·
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit-Forming KeyStation — Yuxuan Ma</title>
+  <meta name="description" content="A senior-design smart key dock (ECE 445, UIUC) fusing ultra-wideband time-of-flight ranging (DWM1000) with an FSR pressure sensor and an ATtiny84A state machine — custom PCB, LM1117 power design, and antenna-delay calibration." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="../index.html" class="brand">YM<span class="dot">.</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="../index.html#about"><span class="idx">01.</span>About</a>
+        <a href="../index.html#skills"><span class="idx">02.</span>Skills</a>
+        <a href="../index.html#projects"><span class="idx">03.</span>Projects</a>
+        <a href="../index.html#experience"><span class="idx">04.</span>Experience</a>
+        <a href="../index.html#contact"><span class="idx">05.</span>Contact</a>
+        <a href="../assets/Yuxuan-Ma-CV.pdf" class="btn btn-ghost nav-cta" target="_blank" rel="noopener">Resume ↗</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <div class="container detail-wrap">
+      <a class="breadcrumb" href="../index.html#projects">← All projects</a>
+
+      <div class="detail-hero">
+        <span class="section-eyebrow">Embedded · PCB · RF</span>
+        <h1>Habit-Forming KeyStation</h1>
+        <div class="proj-role">A key dock that trains you to never lose your keys</div>
+        <p class="detail-lead">
+          A senior-design device that uses negative reinforcement to build a habit:
+          if you walk in the door without dropping your keys in the dish, it knows —
+          and reminds you. The trick is reliably distinguishing "keys are home" from
+          "keys are near," which takes sensor fusion across an RF link and a pressure
+          pad.
+        </p>
+
+        <div class="detail-meta">
+          <div class="m"><div class="k">Role</div><div class="v">PCB &amp; sensing — team of 3</div></div>
+          <div class="m"><div class="k">Course</div><div class="v">ECE 445, UIUC</div></div>
+          <div class="m"><div class="k">Timeframe</div><div class="v">Spring 2024</div></div>
+          <div class="m"><div class="k">MCU</div><div class="v">ATtiny84A</div></div>
+        </div>
+
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="https://github.com/YuxuanMa-sys/Habit-Forming-Key-Station" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="btn btn-ghost" href="../assets/docs/keystation.pdf" target="_blank" rel="noopener">Design document (PDF) ↗</a>
+        </div>
+      </div>
+
+      <figure class="detail-cover">
+        <img src="../assets/img/keystation-prototype.jpg" alt="Habit-Forming KeyStation prototype" />
+        <figcaption>// The key dish prototype: pressure pad, RF module, speaker, snooze.</figcaption>
+      </figure>
+
+      <div class="detail-layout">
+        <article class="detail-article">
+          <h2><span class="n">01</span> System overview</h2>
+          <p>
+            Five subsystems work together around an <strong>ATtiny84A</strong>
+            microcontroller: a <strong>proximity</strong> subsystem (UWB RF), a
+            <strong>confirmation</strong> subsystem (pressure), an
+            <strong>alarm</strong> (piezo speaker), <strong>control &amp; processing</strong>
+            (the state machine), and a <strong>power</strong> chain. I owned the PCB
+            layout, the key-fob board, and the proximity + pressure subsystems.
+          </p>
+
+          <h2><span class="n">02</span> Sensing: RF + force fusion</h2>
+          <ul class="dash">
+            <li><strong>Ultra-wideband ranging</strong> — paired DWM1000 modules (one in the dish, one on the fob) measure separation by <strong>time-of-flight</strong> over SPI, detecting the fob out to ~15&nbsp;ft.</li>
+            <li><strong>Force sensing</strong> — an FSR 406 force-sensing resistor in a voltage-divider feeds the MCU's ADC, registering the slight weight of keys in the dish.</li>
+            <li>Combining "keys present" (force) with "user nearby" (RF) is what lets the device fire only when you're home <em>and</em> haven't put your keys down.</li>
+          </ul>
+
+          <h2><span class="n">03</span> Control: a four-state machine</h2>
+          <div class="steps">
+            <div class="step"><h4>Sleep</h4><p>Keys detected in the dish by the pressure pad — nothing to do.</p></div>
+            <div class="step"><h4>Timer</h4><p>Keys removed; wait 2–4 minutes before arming proximity, so it doesn't nag you before you've left.</p></div>
+            <div class="step"><h4>Waiting</h4><p>Watch the RF range; if the fob stays inside the radius for 30–90&nbsp;s, escalate.</p></div>
+            <div class="step"><h4>Alarm</h4><p>Sound the piezo until keys are placed (back to sleep) or the snooze button is pressed.</p></div>
+          </div>
+
+          <h2><span class="n">04</span> Hardware engineering</h2>
+          <p>
+            On the <strong>power</strong> side I sized an LM1117 LDO to step a 12&nbsp;V
+            supply down to 3.3&nbsp;V and ran a thermal tolerance analysis — the worst-case
+            junction temperature lands at ~84&nbsp;°C, comfortably under the 150&nbsp;°C
+            limit. For <strong>ranging accuracy</strong> I analyzed DWM1000 antenna-delay
+            calibration: the uncalibrated 3-σ delay spread corresponds to ~30&nbsp;cm of
+            error, which calibration cuts to roughly 4.5&nbsp;cm — essential for a reliable
+            proximity trigger. Everything was laid out on a custom PCB.
+          </p>
+
+          <h2><span class="n">05</span> Design targets</h2>
+          <div class="metrics">
+            <div class="metric"><div class="num">15 ft</div><div class="lbl">RF detection range</div></div>
+            <div class="metric"><div class="num">30→4.5 cm</div><div class="lbl">Ranging error after calib.</div></div>
+            <div class="metric"><div class="num">4</div><div class="lbl">Firmware states</div></div>
+          </div>
+        </article>
+
+        <aside class="detail-side">
+          <div class="panel skills">
+            <h3>// Skills demonstrated</h3>
+            <div class="skill-tags">
+              <span class="tag">PCB design</span>
+              <span class="tag">UWB / RF ranging</span>
+              <span class="tag">Time-of-flight</span>
+              <span class="tag">Sensor fusion</span>
+              <span class="tag">AVR / ATtiny firmware</span>
+              <span class="tag">SPI</span>
+              <span class="tag">ADC / FSR sensing</span>
+              <span class="tag">LDO power design</span>
+              <span class="tag">Thermal &amp; tolerance analysis</span>
+              <span class="tag">State-machine firmware</span>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>// Key components</h3>
+            <ul class="stack-list">
+              <li>ATtiny84A MCU</li>
+              <li>DWM1000 UWB transceiver</li>
+              <li>FSR 406 force sensor</li>
+              <li>LM1117 LDO regulator</li>
+              <li>Piezo speaker + snooze</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>// Links</h3>
+            <div class="links-list">
+              <a href="https://github.com/YuxuanMa-sys/Habit-Forming-Key-Station" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.9 18.6.5 12 .5z"/></svg> GitHub repo</a>
+              <a href="../assets/docs/keystation.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Design doc (PDF)</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="detail-nav">
+        <a class="prv" href="bridge-construction.html">← Vision-Based Bridge Construction</a>
+        <a class="nxt" href="fpga-flappy-bird.html">Flappy Bird on FPGA →</a>
+      </nav>
+    </div>
+
+    <footer class="footer">
+      <div class="container">Designed &amp; built by Yuxuan Ma · <a href="../index.html#projects">Back to projects ↑</a></div>
+    </footer>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
